@@ -1,7 +1,9 @@
 from flask import Flask
 
 from app.config import Config
+from app.errors import register_error_handlers
 from app.extensions import db, migrate
+from app.filters import register_filters
 
 
 def create_app(config_class=Config):
@@ -16,5 +18,8 @@ def create_app(config_class=Config):
     from app.main import bp as main_bp
 
     app.register_blueprint(main_bp)
+
+    register_error_handlers(app)
+    register_filters(app)
 
     return app
