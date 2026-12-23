@@ -3,14 +3,13 @@ from datetime import date
 from app.filters import format_date
 
 
-def test_index_renders_base_layout(client):
+def test_index_renders_base_layout(app, client):
     response = client.get("/")
     html = response.get_data(as_text=True)
 
     assert response.status_code == 200
-    assert "PetPlanner" in html
+    assert app.config["APP_NAME"] in html
     assert '<html lang="pl">' in html
-
 
 def test_flash_message_is_displayed(client):
     with client.session_transaction() as session:
