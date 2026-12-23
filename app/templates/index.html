@@ -1,10 +1,10 @@
 {% extends "base.html" %}
 
-{% block title %}PetPlanner – strona główna{% endblock %}
+{% block title %}{{ app_name }} – strona główna{% endblock %}
 
 {% block content %}
     <div class="p-5 mb-4 bg-body-tertiary rounded-3">
-        <h1 class="display-5">Witaj w PetPlanner</h1>
+        <h1 class="display-5">Witaj w {{ app_name }}</h1>
         <p class="lead">Zapisuj ważne informacje o swoich zwierzakach i pilnuj terminów szczepień oraz wizyt u weterynarza.</p>
     </div>
 {% endblock %}
