@@ -3,7 +3,7 @@ from datetime import datetime, timezone
 from flask_login import UserMixin
 from werkzeug.security import check_password_hash, generate_password_hash
 
-from app.constants import SPECIES_LABELS
+from app.constants import EVENT_TYPE_LABELS, REPEAT_LABELS, SPECIES_LABELS
 from app.extensions import db, login_manager
 
 
@@ -52,11 +52,41 @@ class Pet(db.Model):
     created_at = db.Column(db.DateTime, nullable=False, default=utc_now)
 
     owner = db.relationship("User", back_populates="pets")
+    events = db.relationship(
+        "Event",
+        back_populates="pet",
+        cascade="all, delete-orphan",
+        order_by="Event.due_date",
+    )
 
     @property
     def species_label(self):
         return SPECIES_LABELS.get(self.species, self.species)
 
+class Event(db.Model):
+    __tablename__ = "events"
+
+    id = db.Column(db.Integer, primary_key=True)
+    pet_id = db.Column(
+        db.Integer, db.ForeignKey("pets.id"), nullable=False, index=True
+    )
+    type = db.Column(db.String(30), nullable=False)
+    title = db.Column(db.String(150), nullable=False)
+    due_date = db.Column(db.Date, nullable=False, index=True)
+    repeat = db.Column(db.String(20), nullable=False, default="none")
+    done = db.Column(db.Boolean, nullable=False, default=False)
+    notes = db.Column(db.Text)
+    created_at = db.Column(db.DateTime, nullable=False, default=utc_now)
+
+    pet = db.relationship("Pet", back_populates="events")
+
+    @property
+    def type_label(self):
+        return EVENT_TYPE_LABELS.get(self.type, self.type)
+
+    @property
+    def repeat_label(self):
+        return REPEAT_LABELS.get(self.repeat, self.repeat)
 
 @login_manager.user_loader
 def load_user(user_id):
