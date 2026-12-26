@@ -19,9 +19,11 @@ def create_app(config_class=Config):
 
     from app.auth import bp as auth_bp
     from app.main import bp as main_bp
+    from app.pets import bp as pets_bp
 
     app.register_blueprint(main_bp)
     app.register_blueprint(auth_bp)
+    app.register_blueprint(pets_bp)
 
     register_error_handlers(app)
     register_filters(app)
