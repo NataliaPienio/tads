@@ -17,7 +17,7 @@ def create_app(config_class=Config):
 
     from app import models
 
-    from app.auth import bp as 
+    from app.auth import bp as auth_bp
     from app.events import bp as events_bp
     from app.main import bp as main_bp
     from app.pets import bp as pets_bp

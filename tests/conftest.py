@@ -4,6 +4,8 @@ from app import create_app
 from app.config import TestConfig
 from app.extensions import db
 from app.services.user_service import create_user
+from app.services import pet_service
+
 
 
 @pytest.fixture
@@ -37,3 +39,12 @@ def auth_client(client, user):
         "/auth/login", data={"email": "ala@example.com", "password": "tajne1234"}
     )
     return client
+
+@pytest.fixture
+def pet(user):
+    return pet_service.create_pet(user, {"name": "Burek", "species": "pies"})
+
+
+@pytest.fixture
+def other_pet(other_user):
+    return pet_service.create_pet(other_user, {"name": "Mruczek", "species": "kot"})
