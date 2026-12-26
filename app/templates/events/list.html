@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% from "macros/events.html" import event_section %}
+
+{% block title %}Kalendarz – {{ app_name }}{% endblock %}
+
+{% block content %}
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3 mb-0">Kalendarz</h1>
+        <div class="d-flex gap-2">
+            <a href="{{ url_for('events.export_ics') }}" class="btn btn-outline-secondary">Eksportuj (.ics)</a>
+            <a href="{{ url_for('events.create') }}" class="btn btn-primary">Dodaj wydarzenie</a>
+        </div>
+    </div>
+    {% if has_events %}
+        {{ event_section("Zaległe", groups.overdue, "danger") }}
+        {{ event_section("Najbliższe 14 dni", groups.upcoming, "warning") }}
+        {{ event_section("Później", groups.later, "secondary") }}
+        {{ event_section("Zrobione", groups.done, "success") }}
+    {% else %}
+        <div class="alert alert-secondary">Nie masz jeszcze żadnych wydarzeń.</div>
+    {% endif %}
+{% endblock %}

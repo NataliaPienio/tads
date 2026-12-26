@@ -1,0 +1,42 @@
+{% macro event_row(event, show_pet=True) %}
+    <li class="list-group-item d-flex justify-content-between align-items-center">
+        <div>
+            <strong class="{{ 'text-decoration-line-through' if event.done }}">{{ event.title }}</strong>
+            <span class="badge text-bg-secondary">{{ event.type_label }}</span>
+            {% if event.repeat != "none" %}
+                <span class="badge text-bg-info">{{ event.repeat_label }}</span>
+            {% endif %}
+            <div class="text-body-secondary small">
+                {{ event.due_date|format_date }}
+                {% if show_pet %}
+                    · <a href="{{ url_for('pets.detail', pet_id=event.pet.id) }}">{{ event.pet.name }}</a>
+                {% endif %}
+            </div>
+        </div>
+        <div class="d-flex gap-2">
+            {% if not event.done %}
+                <form method="post" action="{{ url_for('events.complete', event_id=event.id) }}">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button type="submit" class="btn btn-sm btn-success">Zrobione</button>
+                </form>
+            {% endif %}
+            <a href="{{ url_for('events.edit', event_id=event.id) }}" class="btn btn-sm btn-outline-primary">Edytuj</a>
+            <form method="post" action="{{ url_for('events.delete', event_id=event.id) }}"
+                  onsubmit="return confirm('Usunąć to wydarzenie?');">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="btn btn-sm btn-outline-danger">Usuń</button>
+            </form>
+        </div>
+    </li>
+{% endmacro %}
+
+{% macro event_section(title, events, color, show_pet=True) %}
+    {% if events %}
+        <h2 class="h5 mt-4 text-{{ color }}">{{ title }} ({{ events|length }})</h2>
+        <ul class="list-group">
+            {% for event in events %}
+                {{ event_row(event, show_pet) }}
+            {% endfor %}
+        </ul>
+    {% endif %}
+{% endmacro %}

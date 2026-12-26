@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% from "macros/forms.html" import render_field %}
+
+{% block title %}{{ title }} – {{ app_name }}{% endblock %}
+
+{% block content %}
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <h1 class="h3 mb-4">{{ title }}</h1>
+            <form method="post" novalidate>
+                {{ form.hidden_tag() }}
+                {{ render_field(form.pet_id) }}
+                {{ render_field(form.type) }}
+                {{ render_field(form.title) }}
+                {{ render_field(form.due_date) }}
+                {{ render_field(form.repeat) }}
+                {{ render_field(form.notes) }}
+                {{ form.submit(class="btn btn-primary") }}
+                <a href="{{ url_for('events.list_events') }}" class="btn btn-link">Anuluj</a>
+            </form>
+        </div>
+    </div>
+{% endblock %}

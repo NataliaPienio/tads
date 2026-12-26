@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "macros/events.html" import event_row %}
 
 {% block title %}{{ pet.name }} – {{ app_name }}{% endblock %}
 
@@ -30,5 +31,18 @@
         <dt class="col-sm-3">Notatki</dt>
         <dd class="col-sm-9">{{ pet.notes or "–" }}</dd>
     </dl>
+        <div class="d-flex justify-content-between align-items-center mt-4 mb-2">
+        <h2 class="h5 mb-0">Wydarzenia</h2>
+        <a href="{{ url_for('events.create', pet_id=pet.id) }}" class="btn btn-sm btn-primary">Dodaj wydarzenie</a>
+    </div>
+    {% if pet.events %}
+        <ul class="list-group mb-4">
+            {% for event in pet.events %}
+                {{ event_row(event, false) }}
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p class="text-body-secondary">Brak wydarzeń.</p>
+    {% endif %}
     <a href="{{ url_for('pets.list_pets') }}">← Wróć do listy</a>
 {% endblock %}

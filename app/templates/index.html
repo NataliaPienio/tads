@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "macros/events.html" import event_section %}
 
 {% block title %}{{ app_name }} – strona główna{% endblock %}
 
@@ -7,4 +8,12 @@
         <h1 class="display-5">Witaj w {{ app_name }}</h1>
         <p class="lead">Zapisuj ważne informacje o swoich zwierzakach i pilnuj terminów szczepień oraz wizyt u weterynarza.</p>
     </div>
+    {% if reminders %}
+        <h2 class="h4">Przypomnienia</h2>
+        {{ event_section("Zaległe", reminders.overdue, "danger") }}
+        {{ event_section("Najbliższe 14 dni", reminders.upcoming, "warning") }}
+        {% if not reminders.overdue and not reminders.upcoming %}
+            <div class="alert alert-success">Brak zaległych i nadchodzących wydarzeń.</div>
+        {% endif %}
+    {% endif %}
 {% endblock %}
