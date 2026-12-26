@@ -3,6 +3,7 @@ import pytest
 from app import create_app
 from app.config import TestConfig
 from app.extensions import db
+from app.services.user_service import create_user
 
 
 @pytest.fixture
@@ -18,3 +19,21 @@ def app():
 @pytest.fixture
 def client(app):
     return app.test_client()
+
+
+@pytest.fixture
+def user(app):
+    return create_user("ala@example.com", "tajne1234")
+
+
+@pytest.fixture
+def other_user(app):
+    return create_user("ola@example.com", "tajne1234")
+
+
+@pytest.fixture
+def auth_client(client, user):
+    client.post(
+        "/auth/login", data={"email": "ala@example.com", "password": "tajne1234"}
+    )
+    return client
