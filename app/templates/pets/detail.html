@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}{{ pet.name }} – {{ app_name }}{% endblock %}
+
+{% block content %}
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3 mb-0">{{ pet.name }}</h1>
+        <div class="d-flex gap-2">
+            <a href="{{ url_for('pets.edit', pet_id=pet.id) }}" class="btn btn-outline-primary">Edytuj</a>
+            <form method="post" action="{{ url_for('pets.delete', pet_id=pet.id) }}"
+                  onsubmit="return confirm('Na pewno usunąć zwierzaka {{ pet.name }}?');">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="btn btn-outline-danger">Usuń</button>
+            </form>
+        </div>
+    </div>
+    <dl class="row">
+        <dt class="col-sm-3">Gatunek</dt>
+        <dd class="col-sm-9">{{ pet.species_label }}</dd>
+        <dt class="col-sm-3">Rasa</dt>
+        <dd class="col-sm-9">{{ pet.breed or "–" }}</dd>
+        <dt class="col-sm-3">Data urodzenia</dt>
+        <dd class="col-sm-9">
+            {% if pet.birth_date %}{{ pet.birth_date|format_date }} ({{ pet.birth_date|pet_age }}){% else %}–{% endif %}
+        </dd>
+        <dt class="col-sm-3">Numer chipa</dt>
+        <dd class="col-sm-9">{{ pet.chip_number or "–" }}</dd>
+        <dt class="col-sm-3">Alergie i leki</dt>
+        <dd class="col-sm-9">{{ pet.allergies or "–" }}</dd>
+        <dt class="col-sm-3">Notatki</dt>
+        <dd class="col-sm-9">{{ pet.notes or "–" }}</dd>
+    </dl>
+    <a href="{{ url_for('pets.list_pets') }}">← Wróć do listy</a>
+{% endblock %}

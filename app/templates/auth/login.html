@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% from "macros/forms.html" import render_field %}
+
+{% block title %}Logowanie – {{ app_name }}{% endblock %}
+
+{% block content %}
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <h1 class="h3 mb-4">Zaloguj się</h1>
+            <form method="post" novalidate>
+                {{ form.hidden_tag() }}
+                {{ render_field(form.email) }}
+                {{ render_field(form.password) }}
+                {{ form.submit(class="btn btn-primary w-100") }}
+            </form>
+            <p class="mt-3">Nie masz konta? <a href="{{ url_for('auth.register') }}">Załóż konto</a></p>
+        </div>
+    </div>
+{% endblock %}
