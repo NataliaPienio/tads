@@ -15,6 +15,8 @@ class Config:
         or "sqlite:///petplanner.db"
     )
     SQLALCHEMY_TRACK_MODIFICATIONS = False
+    DOG_API_KEY = os.environ.get("DOG_API_KEY")
+    CAT_API_KEY = os.environ.get("CAT_API_KEY")
 
 
 class TestConfig(Config):
@@ -22,3 +24,5 @@ class TestConfig(Config):
     SECRET_KEY = "test-secret-key"
     SQLALCHEMY_DATABASE_URI = "sqlite:///:memory:"
     WTF_CSRF_ENABLED = False
+    DOG_API_KEY = None
+    CAT_API_KEY = None
