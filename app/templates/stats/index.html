@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Statystyki – {{ app_name }}{% endblock %}
+
+{% block content %}
+    <h1 class="h3 mb-4">Statystyki wydatków</h1>
+    <div class="row g-3 mb-4">
+        <div class="col-sm-6">
+            <div class="card"><div class="card-body">
+                <div class="text-body-secondary">W tym miesiącu</div>
+                <div class="fs-4">{{ summary.month_grosze|format_money }}</div>
+            </div></div>
+        </div>
+        <div class="col-sm-6">
+            <div class="card"><div class="card-body">
+                <div class="text-body-secondary">Łącznie</div>
+                <div class="fs-4">{{ summary.total_grosze|format_money }}</div>
+            </div></div>
+        </div>
+    </div>
+    <div class="row g-4">
+        <div class="col-lg-6">
+            <h2 class="h5">Wydatki wg kategorii</h2>
+            <canvas id="category-chart"
+                    data-chart-url="{{ url_for('stats.by_category') }}"
+                    data-chart-type="bar"
+                    data-chart-label="Wydatki (zł)"
+                    data-chart-unit="zł"></canvas>
+        </div>
+        <div class="col-lg-6">
+            <h2 class="h5">Wydatki w ostatnich 12 miesiącach</h2>
+            <canvas id="month-chart"
+                    data-chart-url="{{ url_for('stats.by_month') }}"
+                    data-chart-type="bar"
+                    data-chart-label="Wydatki (zł)"
+                    data-chart-unit="zł"></canvas>
+        </div>
+    </div>
+{% endblock %}

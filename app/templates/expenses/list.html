@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}Wydatki – {{ app_name }}{% endblock %}
+
+{% block content %}
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3 mb-0">Wydatki</h1>
+        <a href="{{ url_for('expenses.create') }}" class="btn btn-primary">Dodaj wydatek</a>
+    </div>
+    <div class="row g-3 mb-4">
+        <div class="col-sm-6">
+            <div class="card"><div class="card-body">
+                <div class="text-body-secondary">W tym miesiącu</div>
+                <div class="fs-4">{{ summary.month_grosze|format_money }}</div>
+            </div></div>
+        </div>
+        <div class="col-sm-6">
+            <div class="card"><div class="card-body">
+                <div class="text-body-secondary">Łącznie</div>
+                <div class="fs-4">{{ summary.total_grosze|format_money }}</div>
+            </div></div>
+        </div>
+    </div>
+    {% if expenses %}
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>Data</th>
+                    <th>Zwierzak</th>
+                    <th>Kategoria</th>
+                    <th>Opis</th>
+                    <th class="text-end">Kwota</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for expense in expenses %}
+                    <tr>
+                        <td>{{ expense.spent_on|format_date }}</td>
+                        <td>{{ expense.pet.name }}</td>
+                        <td>{{ expense.category_label }}</td>
+                        <td>{{ expense.description or "–" }}</td>
+                        <td class="text-end">{{ expense.amount_grosze|format_money }}</td>
+                        <td class="text-end">
+                            <div class="d-flex gap-2 justify-content-end">
+                                <a href="{{ url_for('expenses.edit', expense_id=expense.id) }}" class="btn btn-sm btn-outline-primary">Edytuj</a>
+                                <form method="post" action="{{ url_for('expenses.delete', expense_id=expense.id) }}"
+                                      onsubmit="return confirm('Usunąć ten wydatek?');">
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">Usuń</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <div class="alert alert-secondary">Nie masz jeszcze żadnych wydatków.</div>
+    {% endif %}
+{% endblock %}

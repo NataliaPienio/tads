@@ -32,6 +32,33 @@
         <dd class="col-sm-9">{{ pet.notes or "–" }}</dd>
     </dl>
         <div class="d-flex justify-content-between align-items-center mt-4 mb-2">
+        <h2 class="h5 mb-0">Waga</h2>
+        <a href="{{ url_for('weights.create', pet_id=pet.id) }}" class="btn btn-sm btn-primary">Dodaj pomiar</a>
+    </div>
+    {% if pet.weight_logs %}
+        <div style="max-width: 720px;" class="mb-3">
+            <canvas id="weight-chart"
+                    data-chart-url="{{ url_for('weights.data', pet_id=pet.id) }}"
+                    data-chart-type="line"
+                    data-chart-label="Waga (kg)"
+                    data-chart-unit="kg"></canvas>
+        </div>
+        <ul class="list-group mb-4">
+            {% for log in (pet.weight_logs|reverse|list)[:5] %}
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <span>{{ log.measured_on|format_date }} · {{ log.weight_kg }} kg</span>
+                    <form method="post" action="{{ url_for('weights.delete', weight_id=log.id) }}"
+                          onsubmit="return confirm('Usunąć ten pomiar?');">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <button type="submit" class="btn btn-sm btn-outline-danger">Usuń</button>
+                    </form>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p class="text-body-secondary">Brak pomiarów wagi.</p>
+    {% endif %}
+    <div class="d-flex justify-content-between align-items-center mt-4 mb-2">
         <h2 class="h5 mb-0">Wydarzenia</h2>
         <a href="{{ url_for('events.create', pet_id=pet.id) }}" class="btn btn-sm btn-primary">Dodaj wydarzenie</a>
     </div>

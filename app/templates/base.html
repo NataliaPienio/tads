@@ -15,6 +15,8 @@
                 {% if current_user.is_authenticated %}
                     <a class="btn btn-outline-primary btn-sm" href="{{ url_for('pets.list_pets') }}">Moje zwierzaki</a>
                     <a class="btn btn-outline-primary btn-sm" href="{{ url_for('events.list_events') }}">Kalendarz</a>
+                    <a class="btn btn-outline-primary btn-sm" href="{{ url_for('expenses.list_expenses') }}">Wydatki</a>
+                    <a class="btn btn-outline-primary btn-sm" href="{{ url_for('stats.index') }}">Statystyki</a>
                     <span class="navbar-text me-2">{{ current_user.email }}</span>
                     <form method="post" action="{{ url_for('auth.logout') }}">
                         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
@@ -31,5 +33,7 @@
         {{ render_flashes() }}
         {% block content %}{% endblock %}
     </main>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+    <script src="{{ url_for('static', filename='js/charts.js') }}"></script>
 </body>
 </html>
