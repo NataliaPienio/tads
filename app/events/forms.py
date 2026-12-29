@@ -1,16 +1,12 @@
 from flask_wtf import FlaskForm
 from wtforms import DateField, SelectField, StringField, SubmitField, TextAreaField
-from wtforms.fields.choices import SelectChoice
 from wtforms.validators import DataRequired, Length, Optional
+from app.choices import to_options
 
 from app.constants import EVENT_TYPES, REPEAT_CHOICES
 
 REQUIRED = "To pole jest wymagane."
 FIELD_NAMES = ("type", "title", "due_date", "repeat", "notes")
-
-
-def to_options(choices):
-    return [SelectChoice(value=value, label=label) for value, label in choices]
 
 
 class EventForm(FlaskForm):

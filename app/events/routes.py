@@ -8,15 +8,11 @@ from flask import (
     url_for,
 )
 from flask_login import current_user, login_required
-from wtforms.fields.choices import SelectChoice
+from app.choices import pet_options
 
 from app.events import bp
 from app.events.forms import EventForm
 from app.services import event_service, ics_service, pet_service
-
-
-def pet_options(pets):
-    return [SelectChoice(value=str(pet.id), label=pet.name) for pet in pets]
 
 
 @bp.get("/")
