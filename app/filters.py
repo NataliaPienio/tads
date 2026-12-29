@@ -29,7 +29,15 @@ def pet_age(birth_date, today=None):
         return f"{rest} {plural_pl(rest, 'miesiąc', 'miesiące', 'miesięcy')}"
     return f"{years} {plural_pl(years, 'rok', 'lata', 'lat')}"
 
+def format_money(grosze):
+    if grosze is None:
+        return ""
+    sign = "-" if grosze < 0 else ""
+    zloty, rest = divmod(abs(grosze), 100)
+    thousands = f"{zloty:,}".replace(",", "\u00a0")
+    return f"{sign}{thousands},{rest:02d} zł"
 
 def register_filters(app):
     app.add_template_filter(format_date, "format_date")
     app.add_template_filter(pet_age, "pet_age")
+    app.add_template_filter(format_money, "format_money")
