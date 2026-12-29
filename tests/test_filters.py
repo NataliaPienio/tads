@@ -2,7 +2,7 @@ from datetime import date
 
 import pytest
 
-from app.filters import pet_age, plural_pl
+from app.filters import format_money, pet_age, plural_pl
 
 TODAY = date(2026, 12, 26)
 
@@ -33,3 +33,16 @@ def test_pet_age(birth_date, expected):
 )
 def test_plural_pl(number, expected):
     assert plural_pl(number, "rok", "lata", "lat") == expected
+
+@pytest.mark.parametrize(
+    "grosze, expected",
+    [
+        (123450, "1\u00a0234,50 zł"),
+        (5, "0,05 zł"),
+        (0, "0,00 zł"),
+        (-1500, "-15,00 zł"),
+        (None, ""),
+    ],
+)
+def test_format_money(grosze, expected):
+    assert format_money(grosze) == expected
