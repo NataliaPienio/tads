@@ -1,15 +1,24 @@
 import pytest
+import requests
 
 from app import create_app
 from app.config import TestConfig
 from app.extensions import db
+from app.services import breed_service, pet_service
 from app.services.user_service import create_user
-from app.services import pet_service
 
+
+@pytest.fixture(autouse=True)
+def block_network(monkeypatch):
+    def refuse(*args, **kwargs):
+        raise AssertionError("Test próbował wykonać prawdziwe żądanie sieciowe.")
+
+    monkeypatch.setattr(requests, "get", refuse)
 
 
 @pytest.fixture
 def app():
+    breed_service.reset_sync_failures()
     app = create_app(TestConfig)
     with app.app_context():
         db.create_all()
@@ -39,6 +48,7 @@ def auth_client(client, user):
         "/auth/login", data={"email": "ala@example.com", "password": "tajne1234"}
     )
     return client
+
 
 @pytest.fixture
 def pet(user):
