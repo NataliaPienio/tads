@@ -19,13 +19,19 @@ def create_app(config_class=Config):
 
     from app.auth import bp as auth_bp
     from app.events import bp as events_bp
+    from app.expenses import bp as expenses_bp
     from app.main import bp as main_bp
     from app.pets import bp as pets_bp
+    from app.stats import bp as stats_bp
+    from app.weights import bp as weights_bp
 
     app.register_blueprint(main_bp)
     app.register_blueprint(auth_bp)
     app.register_blueprint(pets_bp)
     app.register_blueprint(events_bp)
+    app.register_blueprint(weights_bp)
+    app.register_blueprint(expenses_bp)
+    app.register_blueprint(stats_bp)
 
     register_error_handlers(app)
     register_filters(app)
