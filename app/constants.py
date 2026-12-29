@@ -37,3 +37,15 @@ REPEAT_MONTHS = {
 
 EVENT_TYPE_LABELS = dict(EVENT_TYPES)
 REPEAT_LABELS = dict(REPEAT_CHOICES)
+
+EXPENSE_CATEGORIES = [
+    ("karma", "Karma"),
+    ("weterynarz", "Weterynarz i leki"),
+    ("akcesoria", "Akcesoria"),
+    ("zabawki", "Zabawki"),
+    ("pielegnacja", "Pielęgnacja"),
+    ("ubezpieczenie", "Ubezpieczenie"),
+    ("inne", "Inne"),
+]
+
+EXPENSE_CATEGORY_LABELS = dict(EXPENSE_CATEGORIES)
