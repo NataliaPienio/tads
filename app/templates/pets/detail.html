@@ -31,7 +31,35 @@
         <dt class="col-sm-3">Notatki</dt>
         <dd class="col-sm-9">{{ pet.notes or "–" }}</dd>
     </dl>
-        <div class="d-flex justify-content-between align-items-center mt-4 mb-2">
+        {% if breed_info %}
+        <div class="card mb-4">
+            <div class="card-body">
+                <h2 class="h5">O rasie: {{ breed_info.name }}</h2>
+                <dl class="row mb-0">
+                    {% if breed_info.temperament %}
+                        <dt class="col-sm-3">Temperament</dt>
+                        <dd class="col-sm-9">{{ breed_info.temperament }}</dd>
+                    {% endif %}
+                    {% if breed_info.life_span %}
+                        <dt class="col-sm-3">Długość życia</dt>
+                        <dd class="col-sm-9">{{ breed_info.life_span }}</dd>
+                    {% endif %}
+                    {% if breed_info.weight_metric %}
+                        <dt class="col-sm-3">Waga</dt>
+                        <dd class="col-sm-9">{{ breed_info.weight_metric }} kg</dd>
+                    {% endif %}
+                    {% if breed_info.origin %}
+                        <dt class="col-sm-3">Pochodzenie</dt>
+                        <dd class="col-sm-9">{{ breed_info.origin }}</dd>
+                    {% endif %}
+                </dl>
+                <div class="text-body-secondary small mt-2">
+                    Źródło: {{ "The Dog API" if breed_info.species == "pies" else "The Cat API" }}
+                </div>
+            </div>
+        </div>
+    {% endif %}
+    <div class="d-flex justify-content-between align-items-center mt-4 mb-2">
         <h2 class="h5 mb-0">Waga</h2>
         <a href="{{ url_for('weights.create', pet_id=pet.id) }}" class="btn btn-sm btn-primary">Dodaj pomiar</a>
     </div>

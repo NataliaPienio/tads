@@ -7,11 +7,12 @@
     <div class="row justify-content-center">
         <div class="col-md-8 col-lg-6">
             <h1 class="h3 mb-4">{{ title }}</h1>
-            <form method="post" novalidate>
+            <form method="post" novalidate data-breed-url="{{ url_for('breeds.search') }}">
                 {{ form.hidden_tag() }}
                 {{ render_field(form.name) }}
                 {{ render_field(form.species) }}
-                {{ render_field(form.breed) }}
+                {{ render_field(form.breed, list="breed-options", autocomplete="off") }}
+                <datalist id="breed-options"></datalist>
                 {{ render_field(form.birth_date) }}
                 {{ render_field(form.chip_number) }}
                 {{ render_field(form.allergies) }}
@@ -21,4 +22,8 @@
             </form>
         </div>
     </div>
+{% endblock %}
+
+{% block scripts %}
+    <script src="{{ url_for('static', filename='js/breeds.js') }}"></script>
 {% endblock %}

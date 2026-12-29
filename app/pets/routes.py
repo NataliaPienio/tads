@@ -3,7 +3,7 @@ from flask_login import current_user, login_required
 
 from app.pets import bp
 from app.pets.forms import PetForm
-from app.services import pet_service
+from app.services import breed_service, pet_service
 
 
 @bp.get("/")
@@ -28,7 +28,8 @@ def create():
 @login_required
 def detail(pet_id):
     pet = pet_service.get_user_pet_or_404(current_user, pet_id)
-    return render_template("pets/detail.html", pet=pet)
+    breed_info = breed_service.find_breed(pet.species, pet.breed)
+    return render_template("pets/detail.html", pet=pet, breed_info=breed_info)
 
 
 @bp.route("/<int:pet_id>/edit", methods=["GET", "POST"])
