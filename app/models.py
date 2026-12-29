@@ -76,6 +76,12 @@ class Pet(db.Model):
         cascade="all, delete-orphan",
         order_by="Expense.spent_on",
     )
+    food = db.relationship(
+        "PetFood",
+        back_populates="pet",
+        uselist=False,
+        cascade="all, delete-orphan",
+    )
 
     @property
     def species_label(self):
@@ -143,7 +149,47 @@ class Expense(db.Model):
     def category_label(self):
         return EXPENSE_CATEGORY_LABELS.get(self.category, self.category)
 
-    
+class Breed(db.Model):
+    __tablename__ = "breeds"
+    __table_args__ = (
+        db.UniqueConstraint("species", "external_id", name="uq_breed_species_external_id"),
+    )
+
+    id = db.Column(db.Integer, primary_key=True)
+    species = db.Column(db.String(30), nullable=False, index=True)
+    external_id = db.Column(db.String(50), nullable=False)
+    name = db.Column(db.String(150), nullable=False, index=True)
+    temperament = db.Column(db.Text)
+    life_span = db.Column(db.String(50))
+    weight_metric = db.Column(db.String(50))
+    origin = db.Column(db.String(100))
+
+class FoodProduct(db.Model):
+    __tablename__ = "food_products"
+
+    id = db.Column(db.Integer, primary_key=True)
+    barcode = db.Column(db.String(32), nullable=False, unique=True, index=True)
+    name = db.Column(db.String(200), nullable=False)
+    brand = db.Column(db.String(200))
+    quantity = db.Column(db.String(50))
+    ingredients = db.Column(db.Text)
+    fetched_at = db.Column(db.DateTime, nullable=False, default=utc_now)
+
+class PetFood(db.Model):
+    __tablename__ = "pet_foods"
+
+    id = db.Column(db.Integer, primary_key=True)
+    pet_id = db.Column(
+        db.Integer, db.ForeignKey("pets.id"), nullable=False, unique=True
+    )
+    product_id = db.Column(
+        db.Integer, db.ForeignKey("food_products.id"), nullable=False
+    )
+    created_at = db.Column(db.DateTime, nullable=False, default=utc_now)
+
+    pet = db.relationship("Pet", back_populates="food")
+    product = db.relationship("FoodProduct")
+
 @login_manager.user_loader
 def load_user(user_id):
     return db.session.get(User, int(user_id))
