@@ -18,8 +18,10 @@ def create_app(config_class=Config):
     from app import models
 
     from app.auth import bp as auth_bp
+    from app.breeds import bp as breeds_bp
     from app.events import bp as events_bp
     from app.expenses import bp as expenses_bp
+    from app.food import bp as food_bp
     from app.main import bp as main_bp
     from app.pets import bp as pets_bp
     from app.stats import bp as stats_bp
@@ -32,6 +34,8 @@ def create_app(config_class=Config):
     app.register_blueprint(weights_bp)
     app.register_blueprint(expenses_bp)
     app.register_blueprint(stats_bp)
+    app.register_blueprint(breeds_bp)
+    app.register_blueprint(food_bp)
 
     register_error_handlers(app)
     register_filters(app)

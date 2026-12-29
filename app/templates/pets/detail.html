@@ -59,6 +59,31 @@
             </div>
         </div>
     {% endif %}
+        <div class="d-flex justify-content-between align-items-center mt-4 mb-2">
+        <h2 class="h5 mb-0">Karma</h2>
+        <a href="{{ url_for('food.assign', pet_id=pet.id) }}" class="btn btn-sm btn-primary">
+            {{ "Zmień karmę" if pet.food else "Dodaj karmę" }}
+        </a>
+    </div>
+    {% if pet.food %}
+        {% set product = pet.food.product %}
+        <div class="card mb-4">
+            <div class="card-body">
+                <h3 class="h6">{{ product.name }}</h3>
+                <div class="text-body-secondary">{{ product.brand or "–" }} · {{ product.quantity or "–" }}</div>
+                {% if product.ingredients %}
+                    <p class="small mt-2 mb-2">{{ product.ingredients|truncate(300) }}</p>
+                {% endif %}
+                <form method="post" action="{{ url_for('food.remove', pet_id=pet.id) }}"
+                      onsubmit="return confirm('Usunąć przypisaną karmę?');">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button type="submit" class="btn btn-sm btn-outline-danger">Usuń karmę</button>
+                </form>
+            </div>
+        </div>
+    {% else %}
+        <p class="text-body-secondary">Nie przypisano karmy.</p>
+    {% endif %}
     <div class="d-flex justify-content-between align-items-center mt-4 mb-2">
         <h2 class="h5 mb-0">Waga</h2>
         <a href="{{ url_for('weights.create', pet_id=pet.id) }}" class="btn btn-sm btn-primary">Dodaj pomiar</a>
