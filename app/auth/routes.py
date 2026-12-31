@@ -23,18 +23,19 @@ def register():
 
 @bp.route("/login", methods=["GET", "POST"])
 def login():
-    user = authenticate(form.email.data, form.password.data)
-    if user is None:
-        flash("Nieprawidłowy e-mail lub hasło.", "danger")
-    elif not user.is_active:
-        flash("Konto zostało zablokowane. Skontaktuj się z administratorem.", "danger")
-    else:
-        login_user(user)
-        next_url = request.args.get("next")
-        if is_safe_redirect(next_url):
-            return redirect(next_url)
-        return redirect(url_for("main.index"))
-
+    form = LoginForm()
+    if form.validate_on_submit():
+        user = authenticate(form.email.data, form.password.data)
+        if user is None:
+            flash("Nieprawidłowy e-mail lub hasło.", "danger")
+        elif not user.is_active:
+            flash("Konto zostało zablokowane. Skontaktuj się z administratorem.", "danger")
+        else:
+            login_user(user)
+            next_url = request.args.get("next")
+            if is_safe_redirect(next_url):
+                return redirect(next_url)
+            return redirect(url_for("main.index"))
     return render_template("auth/login.html", form=form)
 
 

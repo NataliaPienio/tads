@@ -56,6 +56,13 @@ def token_required(view):
 
 @bp.post("/auth/token")
 def issue_token():
+    data, error = read_json()
+    if error:
+        return error
+    email = data.get("email")
+    password = data.get("password")
+    if not isinstance(email, str) or not isinstance(password, str):
+        return json_error(400, "Podaj e-mail i hasło.")
     user = authenticate(email, password)
     if user is None:
         return json_error(401, "Nieprawidłowy e-mail lub hasło.")
