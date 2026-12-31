@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% from "macros/ui.html" import stat_card %}
+
+{% block title %}Panel administratora – {{ app_name }}{% endblock %}
+
+{% block content %}
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3 mb-0">Panel administratora</h1>
+        <a href="{{ url_for('admin.users') }}" class="btn btn-primary">Zarządzaj użytkownikami</a>
+    </div>
+    <div class="row g-3 mb-4">
+        {{ stat_card("Użytkownicy", overview.users, "aktywni: " ~ overview.active_users ~ ", zablokowani: " ~ overview.blocked_users) }}
+        {{ stat_card("Administratorzy", overview.admins) }}
+        {{ stat_card("Zwierzaki", overview.pets) }}
+        {{ stat_card("Wydarzenia otwarte", overview.open_events, "zaległe: " ~ overview.overdue_events) }}
+        {{ stat_card("Wydatki łącznie", overview.expenses_total_grosze|format_money) }}
+    </div>
+    <div class="row g-4">
+        <div class="col-lg-6">
+            <h2 class="h5">Zwierzaki wg gatunku</h2>
+            <canvas id="species-chart"
+                    data-chart-url="{{ url_for('admin.pets_by_species') }}"
+                    data-chart-type="bar"
+                    data-chart-label="Liczba zwierząt"
+                    data-chart-unit="szt."></canvas>
+        </div>
+        <div class="col-lg-6">
+            <h2 class="h5">Nowe konta w ostatnich 12 miesiącach</h2>
+            <canvas id="signups-chart"
+                    data-chart-url="{{ url_for('admin.signups') }}"
+                    data-chart-type="bar"
+                    data-chart-label="Rejestracje"
+                    data-chart-unit="szt."></canvas>
+        </div>
+    </div>
+{% endblock %}

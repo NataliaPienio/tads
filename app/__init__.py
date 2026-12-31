@@ -4,6 +4,7 @@ from app.config import Config
 from app.errors import register_error_handlers
 from app.extensions import csrf, db, login_manager, migrate
 from app.filters import register_filters
+from app.cli import register_cli
 
 
 def create_app(config_class=Config):
@@ -18,6 +19,7 @@ def create_app(config_class=Config):
     from app import models
 
     from app.api import bp as api_bp
+    from app.admin import bp as admin_bp
     from app.auth import bp as auth_bp
     from app.breeds import bp as breeds_bp
     from app.events import bp as events_bp
@@ -37,11 +39,14 @@ def create_app(config_class=Config):
     app.register_blueprint(stats_bp)
     app.register_blueprint(breeds_bp)
     app.register_blueprint(food_bp)
+    app.register_blueprint(admin_bp)
     app.register_blueprint(api_bp)
     csrf.exempt(api_bp)
+    
 
     register_error_handlers(app)
     register_filters(app)
+    register_cli(app)
 
     @app.context_processor
     def inject_app_name():

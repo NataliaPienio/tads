@@ -17,6 +17,9 @@
                     <a class="btn btn-outline-primary btn-sm" href="{{ url_for('events.list_events') }}">Kalendarz</a>
                     <a class="btn btn-outline-primary btn-sm" href="{{ url_for('expenses.list_expenses') }}">Wydatki</a>
                     <a class="btn btn-outline-primary btn-sm" href="{{ url_for('stats.index') }}">Statystyki</a>
+                    {% if current_user.is_admin %}
+                        <a class="btn btn-outline-danger btn-sm" href="{{ url_for('admin.dashboard') }}">Panel admina</a>
+                    {% endif %}
                     <span class="navbar-text me-2">{{ current_user.email }}</span>
                     <form method="post" action="{{ url_for('auth.logout') }}">
                         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">

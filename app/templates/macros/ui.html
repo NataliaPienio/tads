@@ -5,3 +5,23 @@
         {% endfor %}
     {% endwith %}
 {% endmacro %}
+{% macro stat_card(label, value, note=none) %}
+    <div class="col-6 col-lg-3">
+        <div class="card h-100">
+            <div class="card-body">
+                <div class="text-body-secondary">{{ label }}</div>
+                <div class="fs-4">{{ value }}</div>
+                {% if note %}
+                    <div class="small text-body-secondary">{{ note }}</div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+{% endmacro %}
+
+{% macro post_button(action, label, style="outline-secondary", confirm=none) %}
+    <form method="post" action="{{ action }}"{% if confirm %} onsubmit="return confirm('{{ confirm }}');"{% endif %}>
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit" class="btn btn-sm btn-{{ style }}">{{ label }}</button>
+    </form>
+{% endmacro %}
