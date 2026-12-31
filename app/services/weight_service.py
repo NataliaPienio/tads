@@ -39,3 +39,11 @@ def weight_series(pet):
         "labels": [log.measured_on.isoformat() for log in logs],
         "values": [log.weight_kg for log in logs],
     }
+
+def list_pet_weights(pet):
+    query = (
+        db.select(WeightLog)
+        .where(WeightLog.pet_id == pet.id)
+        .order_by(WeightLog.measured_on, WeightLog.id)
+    )
+    return db.session.scalars(query).all()

@@ -54,3 +54,7 @@ def update_pet(pet, fields):
 def delete_pet(pet):
     db.session.delete(pet)
     commit_or_rollback()
+
+def find_user_pet(user, pet_id):
+    query = db.select(Pet).filter_by(id=pet_id, owner_id=user.id)
+    return db.session.scalar(query)
