@@ -17,6 +17,7 @@ def create_app(config_class=Config):
 
     from app import models
 
+    from app.api import bp as api_bp
     from app.auth import bp as auth_bp
     from app.breeds import bp as breeds_bp
     from app.events import bp as events_bp
@@ -36,6 +37,8 @@ def create_app(config_class=Config):
     app.register_blueprint(stats_bp)
     app.register_blueprint(breeds_bp)
     app.register_blueprint(food_bp)
+    app.register_blueprint(api_bp)
+    csrf.exempt(api_bp)
 
     register_error_handlers(app)
     register_filters(app)
