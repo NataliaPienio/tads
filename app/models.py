@@ -8,6 +8,7 @@ from app.constants import (
     EVENT_TYPE_LABELS,
     EXPENSE_CATEGORY_LABELS,
     REPEAT_LABELS,
+    ROLE_ADMIN,
     SPECIES_LABELS,
 )
 from app.extensions import db, login_manager
@@ -25,6 +26,9 @@ class User(UserMixin, db.Model):
     password_hash = db.Column(db.String(255), nullable=False)
     role = db.Column(db.String(20), nullable=False, default="user")
     city = db.Column(db.String(100))
+    is_active = db.Column(
+        db.Boolean, nullable=False, default=True, server_default=db.true()
+    )
     created_at = db.Column(db.DateTime, nullable=False, default=utc_now)
 
     pets = db.relationship(
@@ -39,6 +43,10 @@ class User(UserMixin, db.Model):
 
     def check_password(self, password):
         return check_password_hash(self.password_hash, password)
+    
+    @property
+    def is_admin(self):
+        return self.role == ROLE_ADMIN
 
 
 class Pet(db.Model):
@@ -192,4 +200,7 @@ class PetFood(db.Model):
 
 @login_manager.user_loader
 def load_user(user_id):
-    return db.session.get(User, int(user_id))
+    user = db.session.get(User, int(user_id))
+    if user is not None and not user.is_active:
+        return None
+    return user
