@@ -27,7 +27,10 @@ def verify_token(token):
         data = make_serializer().loads(token, max_age=TOKEN_MAX_AGE_SECONDS)
     except BadSignature:
         return None
-    return db.session.get(User, data["user_id"])
+    user = db.session.get(User, data["user_id"])
+    if user is None or not user.is_active:
+        return None
+    return user
 
 
 def unauthorized():
@@ -53,16 +56,11 @@ def token_required(view):
 
 @bp.post("/auth/token")
 def issue_token():
-    data, error = read_json()
-    if error:
-        return error
-    email = data.get("email")
-    password = data.get("password")
-    if not isinstance(email, str) or not isinstance(password, str):
-        return json_error(400, "Podaj e-mail i hasło.")
     user = authenticate(email, password)
     if user is None:
         return json_error(401, "Nieprawidłowy e-mail lub hasło.")
+    if not user.is_active:
+        return json_error(403, "Konto zostało zablokowane.")
     return jsonify(
         token=create_token(user),
         token_type="Bearer",
