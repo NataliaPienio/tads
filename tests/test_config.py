@@ -1,17 +1,17 @@
+import pytest
+
 from app.config import normalize_database_url
 
 
-def test_postgres_scheme_is_replaced():
-    url = normalize_database_url("postgres://u:p@host/db")
-
-    assert url == "postgresql://u:p@host/db"
-
-
-def test_postgresql_scheme_is_unchanged():
-    url = normalize_database_url("postgresql://u:p@host/db")
-
-    assert url == "postgresql://u:p@host/db"
-
-
-def test_none_is_returned_as_none():
-    assert normalize_database_url(None) is None
+@pytest.mark.parametrize(
+    "raw, expected",
+    [
+        ("postgres://u:p@host/db", "postgresql+psycopg://u:p@host/db"),
+        ("postgresql://u:p@host/db", "postgresql+psycopg://u:p@host/db"),
+        ("postgresql+psycopg://u:p@host/db", "postgresql+psycopg://u:p@host/db"),
+        ("sqlite:///petplanner.db", "sqlite:///petplanner.db"),
+        (None, None),
+    ],
+)
+def test_normalize_database_url(raw, expected):
+    assert normalize_database_url(raw) == expected
